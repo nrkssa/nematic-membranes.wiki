@@ -30,30 +30,36 @@ Here, I give a brief overview of the physics underlying this code. It aims to ev
 
 There are three two components in the model:
 1. **A membrane surface**  whose configurations is governed by the Canham-Helfrich Hamiltonian
- $$ H_{el}=\dfrac{\kappa}{2}\int \left(2H-C_0\right)^2 dS
-$$
+
+ $$ H_{el}=\dfrac{\kappa}{2}\int \left(2H-C_0\right)^2 dS $$
+
 In the implementation here, we have set $C_0=0$.
+
 2. **A unit in-plane nematic field** $\hat{m}$, whose lateral organization and texture are governed by Lebwhol-Lasher interactions.
-$$ H_{NN}=\dfrac{\epsilon_{LL}}{2}\int \left(\nabla \theta \right)^2 dS
-$$
+
+$$ H_{NN}=\dfrac{\epsilon_{LL}}{2}\int \left(\nabla \theta \right)^2 dS $$
 
   This is an one constant approximation of the Frank's Free energy. _It should be remembered that the angle between the neighboring nematic field vectors in the calculations in the codes is computed  using a parallel transport technique._
 
 3. **An anisotropic elastic term that couples the orientation of the nematic field to the curvature of the membrane**
+
 $$ H_{NC}=\dfrac{\kappa_{\parallel}}{2} \int \left(\hat{m}K\hat{m} -C_0^{\parallel} \right)^2 dS + \dfrac{\kappa_{\perp}}{2} \int \left(\hat{m}^{\perp}K\hat{m}^{\perp} -C_0^{\perp} \right)^2 dS  $$
+
   Terms 1 and 2 corresponding to anisotropic stiffness and curvature along directions parallel and perpendicular to $\hat{m}$.
 
 **Total energy of the system is given by:** $$H_{tot}=H_{el}+H_{NN}+H_{NC}$$
-
 
 #### MODEL
 
 The two dimensional surface is discretized into a triangulated surface with $N$ vertices, $T$ triangles and $L$ links. These are related to the surface topology through the relation $\chi=N+T-L$,  where $\chi$ is the Euler characteristic.
 
 The morphology of the surface is evolved through a set of four Monte Carlo moves, which are aimed to change each degree of freedom independent of the other. The moves are as follows:
+
 * **Vertex move:** A randomly chosen vertex is displaced by an arbitrary displacement. This move is designed to simulate thermal fluctuations in a membrane surface.
+
 *  **Link flip:** A randomly chosen link, which shares two triangles, is reconnected to the two previously unconnected vertices. This move is to simulate the diffusion of lipids in the membrane.
 *  **Rotation of the in-plane nematic field:** The nematic vector $\hat{m}$ at a randomly chosen vertex is rotated in the tangent plane of the vertex to a new orientation $\hat{m}^{'}$. This move aims to simulate the thermal noise in the orientation of the in-plane field (_breathing modes of a protein_).
+
 *  **Kawasaki exchange of the in-plane nematic field:**  This move is relevant for partly decorated nematic membranes. Here, the nematic field $\hat{m}$ at a randomly chosen vertex is exchanged with that at one of the randomly chosen neighboring vertices.
 
 All the above are accepted using the Metropolis criterion: $$P_{acc} = \min(1,\exp(-\Delta H_{tot}))$$
@@ -62,8 +68,11 @@ where $\Delta H_{tot}$ is the change in the total energy after a move. *You need
 ___
 
 #### TECHNICAL DESCRIPTION
+
 * The entire code has been written in `FORTRAN`, in an `objective oriented fashion`, and adheres to specifications laid out for ```2003 or later standards```.
+
 * `MPI` based parallelization has also been implemented and the current implementation only handles  `SINGLE INSTRUCTION MULTIPLE DATA (SIMD)` mode. This means, for a given set of parameters, you can specify the number of processors `N` and the code will automatically generate data for `N` independent ensembles.
+
 * The code uses `FORTRAN TYPE` structures which are the equivalent of a `typedef` in `C or C++`. The type structures used are as follows:
 
 ```
