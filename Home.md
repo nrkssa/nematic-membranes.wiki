@@ -29,6 +29,7 @@ Here, I give a brief overview of the physics underlying this code. It aims to ev
 #### SYSTEM
 
 There are three two components in the model:
+
 1. **A membrane surface**  whose configurations is governed by the Canham-Helfrich Hamiltonian
 
  $$ H_{el}=\dfrac{\kappa}{2}\int \left(2H-C_0\right)^2 dS $$
